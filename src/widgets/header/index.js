@@ -3,6 +3,24 @@ import { createExternalLink, createLink } from '../../shared/ui/index.js';
 import { HEXLET_URL, ROUTES } from '../../shared/config/routes.js';
 import { logout } from '../../features/auth/index.js';
 
+const createBrand = () => {
+  const brand = document.createElement('a');
+  brand.href = ROUTES.home;
+  brand.dataset.link = '';
+  brand.classList.add('brand');
+
+  const title = document.createElement('span');
+  title.classList.add('brand__title');
+  title.textContent = 'Музыка для технарей';
+
+  const author = document.createElement('span');
+  author.classList.add('brand__author');
+  author.textContent = 'Проект Задорожних';
+
+  brand.append(title, author);
+  return brand;
+};
+
 const createNav = () => {
   const nav = document.createElement('nav');
   nav.classList.add('nav');
@@ -69,7 +87,7 @@ export const createHeader = ({ user = null, active = '' } = {}) => {
 
   const left = document.createElement('div');
   left.classList.add('header__left');
-  left.append(createLink({ to: ROUTES.home, text: 'Музыка для технарей', className: 'header__logo' }));
+  left.append(createBrand());
   if (user) left.append(createUserNav(active));
 
   header.append(left, user ? createUserBar(user) : createGuestNav(active));

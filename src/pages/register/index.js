@@ -19,7 +19,7 @@ export const createRegisterPage = () => {
       lead: 'Сохраним ваш вкус и статистику',
       form: createRegisterForm({ onSuccess: () => navigate(ROUTES.taste) }),
       footerText: 'Уже есть аккаунт',
-      footerLink: createLink({ to: ROUTES.login, text: 'Войти →' }),
+      footerLink: createLink({ to: ROUTES.login, text: 'Войти' }),
     }),
   );
 

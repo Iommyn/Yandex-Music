@@ -1,5 +1,5 @@
 import { createChip, createExternalLink, createLink, createTile } from '../../shared/ui/index.js';
-import { HEXLET_URL, ROUTES } from '../../shared/config/routes.js';
+import { HEXLET_LOGIN_URL, ROUTES } from '../../shared/config/routes.js';
 import { findTaste, TRACKS_PER_TASTE } from '../../entities/taste/index.js';
 import { createHeader } from '../../widgets/header/index.js';
 
@@ -32,7 +32,7 @@ export const createHomePage = ({ user }) => {
   const chips = document.createElement('div');
   chips.classList.add('chips');
   tastes.forEach((taste) => chips.append(createChip(taste.title)));
-  chips.append(createLink({ to: ROUTES.taste, text: 'Изменить →' }));
+  chips.append(createLink({ to: ROUTES.taste, text: 'Изменить' }));
 
   const tiles = document.createElement('div');
   tiles.classList.add('home__tiles');
@@ -46,11 +46,11 @@ export const createHomePage = ({ user }) => {
     }),
     createTile({ icon: 'chart', title: 'Статистика', text: 'Что вы слушали за неделю', badge: 'Скоро', size: 'wide' }),
     createExternalLink({
-      href: HEXLET_URL,
+      href: HEXLET_LOGIN_URL,
       className: 'tile-link',
       content: createTile({
         icon: 'grid',
-        title: 'Экосистема Хекслета →',
+        title: 'Вход в экосистему Хекслета',
         text: 'Курсы, проекты и сообщество',
         tone: 'primary',
         size: 'wide',

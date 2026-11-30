@@ -18,7 +18,7 @@ export const createPromo = () => {
   tiles.append(
     createTile({ icon: 'note', title: `${TASTES.length * TRACKS_PER_TASTE} треков`, size: 's' }),
     createTile({ icon: 'layers', title: `${TASTES.length} вкусов`, size: 's' }),
-    createTile({ icon: 'chart', title: 'Статистика →', tone: 'primary', size: 's' }),
+    createTile({ icon: 'chart', title: 'Статистика', tone: 'primary', size: 's' }),
   );
 
   section.append(title, lead, tiles);

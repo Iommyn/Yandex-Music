@@ -25,7 +25,7 @@ export const createTastePicker = ({ user, onSaved }) => {
   counter.classList.add('taste-picker__counter');
   counter.setAttribute('aria-live', 'polite');
 
-  const submit = createButton({ text: 'Продолжить →' });
+  const submit = createButton({ text: 'Продолжить' });
 
   const tiles = TASTES.map((taste) => {
     const tile = createTile({ tag: 'button', icon: taste.icon, title: taste.title, text: taste.mood, size: 'l' });

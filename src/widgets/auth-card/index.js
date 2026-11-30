@@ -1,4 +1,4 @@
-export const createAuthCard = ({ title, lead, form, footerText, footerLink }) => {
+export const createAuthCard = ({ title, lead, form, actions = [], footerText, footerLink }) => {
   const card = document.createElement('section');
   card.classList.add('card');
 
@@ -10,10 +10,19 @@ export const createAuthCard = ({ title, lead, form, footerText, footerLink }) =>
   leadElement.classList.add('card__lead');
   leadElement.textContent = lead;
 
+  card.append(heading, leadElement, form);
+
+  if (actions.length) {
+    const actionsElement = document.createElement('div');
+    actionsElement.classList.add('card__actions');
+    actionsElement.append(...actions);
+    card.append(actionsElement);
+  }
+
   const footer = document.createElement('p');
   footer.classList.add('card__footer');
   footer.append(`${footerText} `, footerLink);
 
-  card.append(heading, leadElement, form, footer);
+  card.append(footer);
   return card;
 };
