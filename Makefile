@@ -5,7 +5,7 @@ PORT ?= 5173
 .PHONY: help setup install dev build preview lint lint-fix check clean
 
 help:
-	@echo "make setup    установить зависимости по package-lock.json"
+	@echo "make setup    установить зависимости"
 	@echo "make dev      dev-сервер на http://localhost:$(PORT)"
 	@echo "make build    сборка в dist"
 	@echo "make preview  локальный просмотр сборки"
