@@ -49,9 +49,23 @@ src/
 
 ## Запуск
 
+Нужны Node.js 22.12+ (версия в `.nvmrc`) и make
+
 ```bash
-git clone <repo-url>
-cd yandex-music-visualizer-hexlet
-npm install
-npm run dev
+git clone https://github.com/Iommyn/Yandex-Music.git
+cd Yandex-Music
+nvm use
+make install
+make dev
 ```
+
+| Команда | Что делает |
+|---|---|
+| `make install` | ставит зависимости строго по `package-lock.json` |
+| `make dev` | dev-сервер на http://localhost:5173, порт меняется через `PORT=3000 make dev` |
+| `make build` | сборка в `dist` |
+| `make preview` | локальный просмотр сборки |
+| `make lint` | проверка ESLint |
+| `make lint-fix` | автоисправление ESLint |
+| `make check` | lint и build, то же запускает CI на каждый push в main и pull request |
+| `make clean` | удаляет `dist` и `node_modules` |
