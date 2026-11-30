@@ -1,12 +1,12 @@
-import { navigate } from '../../shared/lib/navigation.js';
+import { navigate, toHref } from '../../shared/lib/navigation.js';
 import { createExternalLink, createLink } from '../../shared/ui/index.js';
 import { HEXLET_URL, ROUTES } from '../../shared/config/routes.js';
 import { logout } from '../../features/auth/index.js';
 
 const createBrand = () => {
   const brand = document.createElement('a');
-  brand.href = ROUTES.home;
-  brand.dataset.link = '';
+  brand.href = toHref(ROUTES.home);
+  brand.dataset.link = ROUTES.home;
   brand.classList.add('brand');
 
   const title = document.createElement('span');

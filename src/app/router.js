@@ -1,5 +1,5 @@
 import { ROUTES } from '../shared/config/routes.js';
-import { navigate, NAVIGATE_EVENT } from '../shared/lib/navigation.js';
+import { currentPath, navigate, NAVIGATE_EVENT } from '../shared/lib/navigation.js';
 import { getCurrentUser } from '../features/auth/index.js';
 import { createLoginPage } from '../pages/login/index.js';
 import { createRegisterPage } from '../pages/register/index.js';
@@ -19,7 +19,8 @@ const routes = {
 
 export const createRouter = (root) => {
   const render = () => {
-    const route = routes[window.location.pathname];
+    const path = currentPath();
+    const route = routes[path];
     if (!route) {
       navigate(ROUTES.home, { replace: true });
       return;
@@ -27,7 +28,7 @@ export const createRouter = (root) => {
 
     const user = getCurrentUser();
     const redirect = route.guard(user);
-    if (redirect && redirect !== window.location.pathname) {
+    if (redirect && redirect !== path) {
       navigate(redirect, { replace: true });
       return;
     }
@@ -41,7 +42,7 @@ export const createRouter = (root) => {
     const link = event.target.closest('a[data-link]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
-    if (link.getAttribute('href') !== window.location.pathname) navigate(link.getAttribute('href'));
+    if (link.dataset.link !== currentPath()) navigate(link.dataset.link);
   });
   window.addEventListener('popstate', render);
   window.addEventListener(NAVIGATE_EVENT, render);
