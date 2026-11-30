@@ -1,0 +1,27 @@
+:root {
+  --color-primary: #2d2adf;
+  --color-primary-hover: #2522c4;
+  --color-primary-tint: rgb(45 42 223 / 10%);
+  --color-surface: #f1f3f5;
+  --color-bg: #ffffff;
+  --color-text: #000000;
+  --color-muted: #495057;
+  --color-placeholder: #868e96;
+  --color-border: #dee2e6;
+  --color-disabled: #adb5bd;
+  --color-accent: #00c2ff;
+  --color-danger: #e03131;
+
+  --font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --font-size-title: 64px;
+  --font-size-card-title: 40px;
+  --font-size-lead: 18px;
+  --font-size-body: 16px;
+  --font-size-small: 14px;
+
+  --radius: 4px;
+  --gap-tiles: 10px;
+  --page-width: 1200px;
+  --page-padding: 24px;
+  --control-height: 52px;
+}
